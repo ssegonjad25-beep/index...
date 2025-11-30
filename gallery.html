@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - FECA</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Same CSS as index.html */
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #f39c12;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(26, 82, 118, 0.8), rgba(26, 82, 118, 0.9)), url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        
+        .social-icons {
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        /* Gallery Styles */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 82, 118, 0.8);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .gallery-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Filter Buttons */
+        .filter-buttons {
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            margin: 0 5px 10px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .modal-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">FECA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero-section" style="padding: 120px 0 80px;">
+        <div class="container">
+            <h1 class="hero-title">Our Gallery</h1>
+            <p class="hero-subtitle">Capturing Moments of Impact and Transformation</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="education">Education</button>
+                        <button class="filter-btn" data-filter="eldercare">Elder Care</button>
+                        <button class="filter-btn" data-filter="training">Skills Training</button>
+                        <button class="filter-btn" data-filter="community">Community</button>
+                        <button class="filter-btn" data-filter="events">Events</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="row" id="gallery-grid">
+                <!-- Education Images -->
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="education" data-aos="fade-up">
+                    <img src="images/gallery 1.jpg" alt="sports day">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Education</div>
+                        <h4 class="gallery-title">Learning Together</h4>
+                        <p>Children participating in our after-school tutoring program .</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="education" data-aos="fade-up" data-aos-delay="100">
+                    <img src="images/gallery 2.jpg" alt="Net ball team">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Education</div>
+                        <h4 class="gallery-title">Sports Skills</h4>
+                        <p>Youth net ball team.</p>
+                    </div>
+                </div>
+                
+                <!-- Elder Care Images -->
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="eldercare" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/gallery w.jpg" alt="Awarding">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Best youth</div>
+                        <h4 class="gallery-title">Awarding Youth</h4>
+                        <p>Awarding of best youth in our community  program.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="eldercare" data-aos="fade-up">
+                    <img src="images/gallery s.jpg" alt="Some of the products">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Elder Care</div>
+                        <h4 class="gallery-title">Community Gathering</h4>
+                        <p>Products and companionship at our center.</p>
+                    </div>
+                </div>
+                
+                <!-- Skills Training Images -->
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="training" data-aos="fade-up" data-aos-delay="100">
+                    <img src="images/gllarey p.jpg" alt="Hair Training">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Skills Training</div>
+                        <h4 class="gallery-title">Hair Workshop</h4>
+                        <p>Women learning hair skills to start their own small businesses.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="training" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/gallery e.jpg" alt="Exam room">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Exam room</div>
+                        <h4 class="gallery-title">exam time</h4>
+                        <p>Youth in an exam </p>
+                    </div>
+                </div>
+                
+                <!-- Community Images -->
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="community" data-aos="fade-up">
+                    <img src="images/gallery v.jpg" alt="Community Meeting">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Community</div>
+                        <h4 class="gallery-title">Community Dialogue</h4>
+                        <p>Residents participating in community development planning session.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="community" data-aos="fade-up" data-aos-delay="100">
+                    <img src="images/gallery x.jpg" alt="Community Photo At church">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Community</div>
+                        <h4 class="gallery-title"></h4>
+                        <p>Our Youth in a photo.</p>
+                    </div>
+                </div>
+                
+                <!-- Events Images -->
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/gallery m.jpg" alt="Talent Show">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Events</div>
+                        <h4 class="gallery-title">Talent Showcase</h4>
+                        <p>Young performers showcasing their talents at our annual cultural event.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="events" data-aos="fade-up">
+                    <img src="images/gallery k.jpg" alt="Graduation">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Events</div>
+                        <h4 class="gallery-title">Graduation Ceremony</h4>
+                        <p>Celebrating the achievements of our skills training program graduates.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="100">
+                    <img src="images/home2.jpg" alt="Award Ceremony">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Events</div>
+                        <h4 class="gallery-title">Awards Night</h4>
+                        <p>Recognizing outstanding community members and volunteers.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 gallery-item" data-category="community" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/gallery 8.jpg" alt="Women Group">
+                    <div class="gallery-overlay">
+                        <div class="gallery-category">Community</div>
+                        <h4 class="gallery-title">Women's Group</h4>
+                        <p>Women entrepreneurs supporting each other in business development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Image Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="" alt="" class="modal-image" id="modalImage">
+                    <p class="mt-3" id="modalDescription">Image description will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="py-5 text-center text-white" style="background-color: var(--primary-color);">
+        <div class="container">
+            <h2 class="mb-4">See Our Work in Action</h2>
+            <p class="lead mb-4">Join us and be part of these transformative stories.</p>
+            <a href="contact.html" class="btn btn-light btn-lg">Get Involved</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-4">FECA</h3>
+                    <p>Fight for Elders and Children in Africa is committed to creating sustainable change through education, empowerment, and community development.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h4 class="mb-4">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="services.html">Services</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h4 class="mb-4">Our Services</h4>
+                    <div class="footer-links">
+                        <a href="services.html">Education Support</a>
+                        <a href="services.html">Elder Care</a>
+                        <a href="services.html">Skills Training</a>
+                        <a href="services.html">Talent Promotion</a>
+                        <a href="services.html">Women Empowerment</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h4 class="mb-4">Contact Info</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt contact-icon"></i> 123 Community Street, Wakiso, Uganda</p>
+                        <p><i class="fas fa-phone contact-icon"></i> +25678636194</p>
+                        <p><i class="fas fa-envelope contact-icon"></i> info@feca.org</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 FECA - Fight for Elders and Children in Africa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(26, 82, 118, 0.95)';
+                navbar.style.padding = '10px 0';
+            } else {
+                navbar.style.backgroundColor = 'var(--primary-color)';
+                navbar.style.padding = '15px 0';
+            }
+        });
+
+        // Gallery Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Modal functionality
+            const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+            const modalTitle = document.getElementById('modalTitle');
+            const modalImage = document.getElementById('modalImage');
+            const modalDescription = document.getElementById('modalDescription');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const img = this.querySelector('img');
+                    const title = this.querySelector('.gallery-title').textContent;
+                    const description = this.querySelector('p').textContent;
+                    
+                    modalTitle.textContent = title;
+                    modalImage.src = img.src;
+                    modalImage.alt = img.alt;
+                    modalDescription.textContent = description;
+                    
+                    imageModal.show();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
